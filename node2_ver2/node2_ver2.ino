@@ -406,6 +406,7 @@ void setup() {
   mb.addIreg(IR_POS_L, 0);
   mb.addIreg(IR_RUN_STATE, 0);
   mb.addIreg(IR_TENSION_BTN, 0);
+  
   // 新增 Aqua 感測器暫存器, offset 20, 每個sensor有兩個reg, 分別為高16位和低16位
   mb.addIreg(IR_AQ_READMODE, 0);
   for(int i=0;i<AQUA_SENSOR_COUNT;i++){
@@ -506,7 +507,7 @@ void loop() {
     } else {
       winchState = WinchState::RUN_UP;
     }
-    currentReadMode = READ_DEPTH; // 運行時只讀取深度感測器
+    //currentReadMode = READ_DEPTH; // 運行時只讀取深度感測器
   } else {
     winchState = WinchState::STOPPED;
     currentReadMode = READ_ALL; // 停止時讀取全部感測器
